@@ -1,6 +1,10 @@
 const axios = require('axios');
 
 module.exports = async (req, res) => {
+  res.setHeader('Access-Control-Allow-Origin', 'https://nottackelgamer.github.io');
+  res.setHeader('Access-Control-Allow-Methods', 'GET');
+  res.setHeader('Access-Control-Allow-Headers', 'Content-Type');
+
   const username = req.query.discordUsername;
   if (!username) return res.status(400).send('Missing username');
 

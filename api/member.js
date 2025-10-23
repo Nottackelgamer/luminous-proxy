@@ -1,8 +1,8 @@
 const axios = require('axios');
 
 module.exports = async (req, res) => {
-  const userId = req.query.id;
-  if (!userId) return res.status(400).send('Missing user ID');
+  const username = req.query.discordUsername;
+  if (!username) return res.status(400).send('Missing user ID');
 
   const SHEET_ID = '1wLbq1RMEbU-pVOz-MVLN_JGRuJcPZotNK6Dtp4_Vlz8';
   const RANGE = 'Sheet1!A1:Z';
@@ -13,7 +13,7 @@ module.exports = async (req, res) => {
     const response = await axios.get(url);
     const rows = response.data.values || [];
     const headers = rows[0];
-    const match = rows.slice(1).find(row => row.includes(userId));
+    const match = rows.slice(1).find(row => row.includes(username));
 
     if (match) {
       const result = match.map((val, i) => ({

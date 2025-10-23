@@ -2,7 +2,7 @@ const axios = require('axios');
 
 module.exports = async (req, res) => {
   const username = req.query.discordUsername;
-  if (!username) return res.status(400).send('Missing user ID');
+  if (!username) return res.status(400).send('Missing username');
 
   const SHEET_ID = '1wLbq1RMEbU-pVOz-MVLN_JGRuJcPZotNK6Dtp4_Vlz8';
   const RANGE = 'Sheet1!A1:Z';
